@@ -93,7 +93,7 @@ cc_defaults {
 cc_binary {
     name: "android.hardware.camera.provider-V1-external-service-rpi",
     defaults: ["camera_external_service_defaults_rpi"],
-    init_rc: ["android.hardware.camera.provider-V1-external-service.rc"],
+    init_rc: ["android.hardware.camera.provider-V1-external-service-rpi.rc"],
     vintf_fragments: ["manifest_camera.xml"],
 }
 
@@ -101,6 +101,6 @@ cc_binary {
     name: "android.hardware.camera.provider-V1-external-service-lazy-rpi",
     overrides: ["android.hardware.camera.provider-V1-external-service-rpi"],
     defaults: ["camera_external_service_defaults_rpi"],
-    init_rc: ["android.hardware.camera.provider-V1-external-service-lazy.rc"],
+    init_rc: ["android.hardware.camera.provider-V1-external-service-lazy-rpi.rc"],
     cflags: ["-DLAZY_SERVICE"],
 }
