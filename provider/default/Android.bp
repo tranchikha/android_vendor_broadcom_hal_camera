@@ -25,7 +25,7 @@ package {
 }
 
 cc_library_shared {
-    name: "android.hardware.camera.provider-V1-external-impl",
+    name: "android.hardware.camera.provider-V1-external-impl-rpi",
     defaults: ["hidl_defaults"],
     proprietary: true,
     srcs: [
@@ -40,7 +40,7 @@ cc_library_shared {
         "android.hardware.graphics.mapper@4.0",
         "android.hidl.allocator@1.0",
         "android.hidl.memory@1.0",
-        "camera.device-external-impl",
+        "camera.device-external-impl-rpi",
         "libbinder_ndk",
         "libcamera_metadata",
         "libcutils",
@@ -58,7 +58,7 @@ cc_library_shared {
 }
 
 cc_defaults {
-    name: "camera_external_service_defaults",
+    name: "camera_external_service_defaults_rpi",
     defaults: ["hidl_defaults"],
     proprietary: true,
     relative_install_path: "hw",
@@ -68,13 +68,13 @@ cc_defaults {
         "android.hardware.camera.common-V1-ndk",
         "android.hardware.camera.device-V1-ndk",
         "android.hardware.camera.provider-V1-ndk",
-        "android.hardware.camera.provider-V1-external-impl",
+        "android.hardware.camera.provider-V1-external-impl-rpi",
         "android.hardware.graphics.mapper@2.0",
         "android.hardware.graphics.mapper@3.0",
         "android.hardware.graphics.mapper@4.0",
         "android.hidl.allocator@1.0",
         "android.hidl.memory@1.0",
-        "camera.device-external-impl",
+        "camera.device-external-impl-rpi",
         "libbinder_ndk",
         "libcamera_metadata",
         "libcutils",
@@ -91,15 +91,15 @@ cc_defaults {
 }
 
 cc_binary {
-    name: "android.hardware.camera.provider-V1-external-service",
-    defaults: ["camera_external_service_defaults"],
+    name: "android.hardware.camera.provider-V1-external-service-rpi",
+    defaults: ["camera_external_service_defaults_rpi"],
     init_rc: ["android.hardware.camera.provider-V1-external-service.rc"],
 }
 
 cc_binary {
-    name: "android.hardware.camera.provider-V1-external-service-lazy",
-    overrides: ["android.hardware.camera.provider-V1-external-service"],
-    defaults: ["camera_external_service_defaults"],
+    name: "android.hardware.camera.provider-V1-external-service-lazy-rpi",
+    overrides: ["android.hardware.camera.provider-V1-external-service-rpi"],
+    defaults: ["camera_external_service_defaults_rpi"],
     init_rc: ["android.hardware.camera.provider-V1-external-service-lazy.rc"],
     cflags: ["-DLAZY_SERVICE"],
 }
